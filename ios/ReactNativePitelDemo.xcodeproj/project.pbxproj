@@ -11,6 +11,7 @@
 		25C7F5FA99706C5907957626 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 		50559DF62DE5AB110003AD3F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 50559DF52DE5AB110003AD3F /* GoogleService-Info.plist */; };
 		50559DFF2DE5AECA0003AD3F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		50559E002DE5B2AA0003AD3F /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 50559DF92DE5AD720003AD3F /* AppDelegate.mm */; };
 		68B6EF8A7FA73583DAF24BE4 /* libPods-ReactNativePitelDemo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AC65DFE5F63F77A3FA093272 /* libPods-ReactNativePitelDemo.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
@@ -274,6 +275,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				50559E002DE5B2AA0003AD3F /* AppDelegate.mm in Sources */,
 				50559DFF2DE5AECA0003AD3F /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -410,10 +412,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -482,10 +481,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

@@ -3,6 +3,7 @@ import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
 import Firebase
+import PushKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
