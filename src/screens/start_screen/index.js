@@ -1,5 +1,5 @@
 import React, {useState, useContext} from 'react';
-import {View, Text, Button, TouchableOpacity} from 'react-native';
+import {View, Text, Button, TouchableOpacity, Platform} from 'react-native';
 import {PitelCallOut, PitelSDKContext} from 'react-native-pitel-voip';
 import styles from './styles';
 
