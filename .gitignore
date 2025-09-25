@@ -77,3 +77,6 @@ yalc.lock
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Custom
+Note.md
