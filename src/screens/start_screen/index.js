@@ -14,7 +14,6 @@ export const StartScreen = ({navigation, route}) => {
 
   const handleCreated = () => {
     navigation.navigate('Call', {
-      pitelSDK: pitelSDK,
       phoneNumber: phoneNumber,
       displayName: 'Nguyệt Mai',
       direction: 'Outgoing',
