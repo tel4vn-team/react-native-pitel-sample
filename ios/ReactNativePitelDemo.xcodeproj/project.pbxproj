@@ -12,6 +12,8 @@
 		50559DF62DE5AB110003AD3F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 50559DF52DE5AB110003AD3F /* GoogleService-Info.plist */; };
 		50559DFF2DE5AECA0003AD3F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		50559E002DE5B2AA0003AD3F /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 50559DF92DE5AD720003AD3F /* AppDelegate.mm */; };
+		50C9656B2E94FE1E00A80861 /* RNAirPlayModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50C9656A2E94FE1E00A80861 /* RNAirPlayModule.swift */; };
+		50C9656C2E94FE1E00A80861 /* RNAirPlayModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 50C965692E94FE1E00A80861 /* RNAirPlayModule.m */; };
 		67CF8FA3933A02D1544C3EF9 /* libPods-ReactNativePitelDemo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 11D2E9B2A3E7184522AEA52D /* libPods-ReactNativePitelDemo.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
@@ -28,6 +30,8 @@
 		50559DF92DE5AD720003AD3F /* AppDelegate.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.mm; sourceTree = "<group>"; };
 		50559DFB2DE5AD750003AD3F /* ReactNativePitelDemo-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ReactNativePitelDemo-Bridging-Header.h"; sourceTree = "<group>"; };
 		50559DFD2DE5ADF40003AD3F /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		50C965692E94FE1E00A80861 /* RNAirPlayModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RNAirPlayModule.m; sourceTree = "<group>"; };
+		50C9656A2E94FE1E00A80861 /* RNAirPlayModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RNAirPlayModule.swift; sourceTree = "<group>"; };
 		50F02CEE2E863D43007427B5 /* PushKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PushKit.framework; path = System/Library/Frameworks/PushKit.framework; sourceTree = SDKROOT; };
 		5498157F358B0A1FB250B6F7 /* Pods-ReactNativePitelDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReactNativePitelDemo.release.xcconfig"; path = "Target Support Files/Pods-ReactNativePitelDemo/Pods-ReactNativePitelDemo.release.xcconfig"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = ReactNativePitelDemo/AppDelegate.swift; sourceTree = "<group>"; };
@@ -86,6 +90,8 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				50C965692E94FE1E00A80861 /* RNAirPlayModule.m */,
+				50C9656A2E94FE1E00A80861 /* RNAirPlayModule.swift */,
 				13B07FAE1A68108700A75B9A /* ReactNativePitelDemo */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
@@ -278,6 +284,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				50559E002DE5B2AA0003AD3F /* AppDelegate.mm in Sources */,
+				50C9656B2E94FE1E00A80861 /* RNAirPlayModule.swift in Sources */,
+				50C9656C2E94FE1E00A80861 /* RNAirPlayModule.m in Sources */,
 				50559DFF2DE5AECA0003AD3F /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
