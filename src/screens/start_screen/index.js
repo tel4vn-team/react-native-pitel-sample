@@ -33,7 +33,8 @@ export const StartScreen = ({navigation, route}) => {
 
     navigation.navigate('Call', {
       phoneNumber: phoneNumber,
-      displayName: 'Nguyệt Mai',
+      // displayName: 'Nguyệt Mai',
+      displayName: 'Nguyet Mai',
       direction: 'Outgoing',
       callState,
     });
