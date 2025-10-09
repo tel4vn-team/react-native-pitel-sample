@@ -6051,10 +6051,10 @@ pirates@^4.0.4:
   resolved "https://registry.yarnpkg.com/pirates/-/pirates-4.0.7.tgz#643b4a18c4257c8a65104b73f3049ce9a0a15e22"
   integrity sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==
 
-pitel-sdk-for-rn@^0.0.4:
-  version "0.0.4"
-  resolved "https://registry.yarnpkg.com/pitel-sdk-for-rn/-/pitel-sdk-for-rn-0.0.4.tgz#12de879b60afdd8b1fd12b8691d9dda621a9c3e7"
-  integrity sha512-4+XqMofTnqTTLZEg41VPqQOWeUA519/nunKXe0gyjqeD02naYeEmzG3buXk6KDsIwQLkVTBKmy6+MNWqwgoZuA==
+pitel-sdk-for-rn@^0.0.6:
+  version "0.0.6"
+  resolved "https://registry.yarnpkg.com/pitel-sdk-for-rn/-/pitel-sdk-for-rn-0.0.6.tgz#ddad47429e53e141fa31192f00910b1c7291cbe6"
+  integrity sha512-/vzVff0+QX7dfL6kwQYriCpOWclqjomoGtHL3dJWjc4qCcn0lJl2qnzON8I8pq/Jqqlgl6vNJiPpGxsIQHkySw==
 
 pkg-dir@^4.2.0:
   version "4.2.0"
@@ -6285,6 +6285,7 @@ react-native-permissions@^5.4.0:
     react-native-base64 "^0.2.1"
     react-native-callkeep "^4.3.13"
     react-native-full-screen-notification-incoming-call "^1.0.1"
+    react-native-webrtc "^124.0.6"
     utf8 "^3.0.0"
     uuid "^9.0.0"
 

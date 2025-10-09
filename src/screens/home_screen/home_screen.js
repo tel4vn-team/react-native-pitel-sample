@@ -68,7 +68,27 @@ export const HomeScreenComponent = ({
 
   useEffect(() => {
     getStorageIsLogin();
+    requestPermissions();
   }, []);
+
+  //! Auto request permissions on mount
+  const requestPermissions = async () => {
+    try {
+      if (Platform.OS === 'android') {
+        await request(PERMISSIONS.ANDROID.RECORD_AUDIO);
+        await request(PERMISSIONS.ANDROID.CAMERA);
+        await request(PERMISSIONS.ANDROID.BLUETOOTH_CONNECT);
+        await request(PERMISSIONS.ANDROID.READ_PHONE_STATE);
+        console.log('[Pitel] Permissions requested');
+      } else {
+        await request(PERMISSIONS.IOS.MICROPHONE);
+        await request(PERMISSIONS.IOS.CAMERA);
+        await request(PERMISSIONS.IOS.BLUETOOTH);
+      }
+    } catch (error) {
+      console.error('[Pitel] Permission request error:', error);
+    }
+  };
 
   //! Storage login
   const getStorageIsLogin = async () => {
