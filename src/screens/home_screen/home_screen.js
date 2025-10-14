@@ -7,6 +7,7 @@ import {
 } from 'react-native-pitel-voip';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {request, PERMISSIONS} from 'react-native-permissions';
+import {LockScreenManager} from 'react-native-pitel-voip';
 
 import styles from './styles';
 
@@ -65,6 +66,12 @@ export const HomeScreenComponent = ({
 
   // Input call out phone number
   const phoneNumber = phone;
+
+  useEffect(() => {
+    // Check auto-linking
+    LockScreenManager.debugSetup();
+    console.log('Available:', LockScreenManager.isAvailable());
+  }, []);
 
   useEffect(() => {
     getStorageIsLogin();
