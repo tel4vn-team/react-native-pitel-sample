@@ -5,6 +5,5 @@ rootProject.name = 'ReactNativePitelDemo'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
 
-// TODO: v2
 include ':react-native-pitel-voip'
 project(':react-native-pitel-voip').projectDir = new File(rootProject.projectDir, '../node_modules/react-native-pitel-voip/android')

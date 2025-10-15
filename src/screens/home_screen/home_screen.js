@@ -4,10 +4,11 @@ import {
   PitelCallNotif,
   useRegister,
   PitelSDKContext,
+  LockScreenManager,
+  requestNotificationPermission,
 } from 'react-native-pitel-voip';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {request, PERMISSIONS} from 'react-native-permissions';
-import {LockScreenManager} from 'react-native-pitel-voip';
 
 import styles from './styles';
 
@@ -83,13 +84,11 @@ export const HomeScreenComponent = ({
     try {
       if (Platform.OS === 'android') {
         await request(PERMISSIONS.ANDROID.RECORD_AUDIO);
-        await request(PERMISSIONS.ANDROID.CAMERA);
         await request(PERMISSIONS.ANDROID.BLUETOOTH_CONNECT);
         await request(PERMISSIONS.ANDROID.READ_PHONE_STATE);
         console.log('[Pitel] Permissions requested');
       } else {
         await request(PERMISSIONS.IOS.MICROPHONE);
-        await request(PERMISSIONS.IOS.CAMERA);
         await request(PERMISSIONS.IOS.BLUETOOTH);
       }
     } catch (error) {
@@ -183,23 +182,22 @@ export const HomeScreenComponent = ({
       // }}
     >
       <View style={styles.container}>
-        <Text>{registerState}</Text>
+        <Text>{isLogin === 'TRUE' ? 'REGISTER' : 'UNREGISTER'}</Text>
         <TouchableOpacity
           style={styles.btnRegister}
           onPress={() => {
-            if (registerState === 'UNREGISTER') {
+            if (isLogin === 'FALSE') {
               handleRegisterToken();
+              requestNotificationPermission();
               setStorageIsLogin('TRUE');
             }
-            if (registerState === 'REGISTER') {
-              pitelSDK.unregister();
+            if (isLogin === 'TRUE') {
+              // pitelSDK.unregister(); Disable this line if you want to login multiple account
               handleRemoveToken();
               setStorageIsLogin('FALSE');
             }
           }}>
-          <Text>
-            {registerState === 'REGISTER' ? 'UNREGISTER' : 'REGISTER'}
-          </Text>
+          <Text>{isLogin === 'TRUE' ? 'UNREGISTER' : 'REGISTER'}</Text>
         </TouchableOpacity>
         <View style={{flexDirection: 'row'}}>
           <TouchableOpacity
@@ -241,7 +239,7 @@ export const HomeScreenComponent = ({
           onPress={() => {
             navigation.navigate('StartPage', {callState: callState});
           }}>
-          <Text>Go to StartPage</Text>
+          <Text style={{textAlign: 'center'}}>Go to StartPage</Text>
         </TouchableOpacity>
       </View>
     </PitelCallNotif>
