@@ -5,7 +5,7 @@ React Native - Pitel VoIP demo
 # Initialize
 
 > **Note**
-> react-native-pitel-demo using react native 0.79.2
+> react-native-pitel-demo using react native 0.83
 > Make sure "PitelCallNotif" must wrap on the first screen (the first screen that appears when opening the app, like example).
 > Please refer to the example before integrating the package into your application.
 
@@ -34,14 +34,14 @@ const displayName = `${EXTENSION_DISPLAY_NAME}`; // Display name of extension wh
 ...
 const sdkOptionsInit = {
     sipDomain: `${DOMAIN}`,
-    port: `${PORT}`,
+    port: `${PORT}`,            
     extension: ext,
-    wssServer: `${WSS_URL}`,
+    wssServer: `${WSS_URL}`,    // Only use WSS Mobile
     sipPassword: sipPass,
-    bundleId: appId, // Bundle id for IOS
-    packageId: appId, // Package id for Android
-    teamId: `${TEAM_ID}`,
-    displayName: displayName,
+    bundleId: appId,            // Bundle id for IOS
+    packageId: appId,           // Package id for Android
+    teamId: `${TEAM_ID}`,       // Apple team id
+    displayName: displayName,   // Example: John, Kate
   };
 ```
 
@@ -50,7 +50,7 @@ const sdkOptionsInit = {
 ```js
 const ext = `${EXTENSION}`;
 const phone = `${CALL_OUT_PHONE_NUMBER}`;
-const iosAppName = `${IOS_APP_NAME}`;
+const iosAppName = `${IOS_APP_NAME}`; // Example: "PitelConnect"
 ```
 
 - In file `index.js` please enter the information.
@@ -58,7 +58,7 @@ const iosAppName = `${IOS_APP_NAME}`;
 ```js
 const options = {
   ios: {
-    appName: `${APP_NAME}`,
+    appName: `${APP_NAME}`,      // Example: "PitelConnect"
   },
   android: {
     ...

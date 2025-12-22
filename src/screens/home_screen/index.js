@@ -1,22 +1,18 @@
-import React, {useState} from 'react';
-import {Platform} from 'react-native';
+import React, { useState } from 'react';
+import { Platform } from 'react-native';
 import {
   getFcmToken,
   PitelSDK,
   registerDeviceToken,
   removeDeviceToken,
 } from 'react-native-pitel-voip';
-import {HomeScreenComponent} from './home_screen';
+import { HomeScreenComponent } from './home_screen';
 
 //! ANDROID OR IOS
-const ext = '109';
+const ext = Platform.OS == 'android' ? '102' : '103';
 const sipPass = Platform.OS == 'android' ? 'Agent123!@@###' : 'Agent123!@@###';
 
-// Mutiple account login
-// const ext = '101';
-// const sipPass = 'Agent123!@@###';
-
-export const HomeScreen = ({navigation}) => {
+export const HomeScreen = ({ navigation }) => {
   // useState & useRegister
   const [iosPushToken, setIOSPushToken] = useState('');
   const [sdkOptions, setSdkOptions] = useState();

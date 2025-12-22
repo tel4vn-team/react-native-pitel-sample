@@ -1,5 +1,5 @@
-import React, {useContext, useEffect, useState} from 'react';
-import {TouchableOpacity, Text, View, Platform, Button} from 'react-native';
+import React, { useContext, useEffect, useState } from 'react';
+import { TouchableOpacity, Text, View, Platform, Button } from 'react-native';
 import {
   PitelCallNotif,
   useRegister,
@@ -8,7 +8,7 @@ import {
   requestNotificationPermission,
 } from 'react-native-pitel-voip';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {request, PERMISSIONS} from 'react-native-permissions';
+import { request, PERMISSIONS } from 'react-native-permissions';
 
 import styles from './styles';
 
@@ -31,12 +31,9 @@ const callkitSetup = {
 };
 
 //! ANDROID OR IOS
-// const ext = Platform.OS == 'android' ? '102' : '101';
-// const phone = Platform.OS == 'android' ? '101' : '102';
+const ext = Platform.OS == 'android' ? '102' : '103';
+const phone = Platform.OS == 'android' ? '103' : '102';
 
-// Mutiple account login
-const ext = '109';
-const phone = '103';
 
 export const HomeScreenComponent = ({
   navigation,
@@ -46,7 +43,7 @@ export const HomeScreenComponent = ({
   setIOSPushToken,
 }) => {
   // useState & useRegister
-  const {pitelSDK, setPitelSDK, callID, setCallID} =
+  const { pitelSDK, setPitelSDK, callID, setCallID } =
     useContext(PitelSDKContext);
   const [isCallOut, setIsCallOut] = useState(false);
   const [isLogin, setIsLogin] = useState('FALSE');
@@ -161,25 +158,25 @@ export const HomeScreenComponent = ({
       onIOSToken={iosToken => {
         setIOSPushToken(iosToken);
       }}
-      // onNativeCall={data => {
-      //   console.log('onNativeCall', data);
-      // }}
-      // onAnswerCallAction={data => {
-      //   console.log('onAnswerCallAction', data);
-      //   setCallID(data.callUUID);
-      // }}
-      // onEndCallAction={data => {
-      //   console.log('onEndCallAction', data);
-      // }}
-      // onIncomingCallDisplayed={data => {
-      //   console.log('onIncomingCallDisplayed', data);
-      // }}
-      // onToggleMute={data => {
-      //   console.log('onToggleMute', data);
-      // }}
-      // onDTMF={data => {
-      //   console.log('onDTMF', data);
-      // }}
+    // onNativeCall={data => {
+    //   console.log('onNativeCall', data);
+    // }}
+    // onAnswerCallAction={data => {
+    //   console.log('onAnswerCallAction', data);
+    //   setCallID(data.callUUID);
+    // }}
+    // onEndCallAction={data => {
+    //   console.log('onEndCallAction', data);
+    // }}
+    // onIncomingCallDisplayed={data => {
+    //   console.log('onIncomingCallDisplayed', data);
+    // }}
+    // onToggleMute={data => {
+    //   console.log('onToggleMute', data);
+    // }}
+    // onDTMF={data => {
+    //   console.log('onDTMF', data);
+    // }}
     >
       <View style={styles.container}>
         <Text>{isLogin === 'TRUE' ? 'REGISTER' : 'UNREGISTER'}</Text>
@@ -199,7 +196,7 @@ export const HomeScreenComponent = ({
           }}>
           <Text>{isLogin === 'TRUE' ? 'UNREGISTER' : 'REGISTER'}</Text>
         </TouchableOpacity>
-        <View style={{flexDirection: 'row'}}>
+        <View style={{ flexDirection: 'row' }}>
           <TouchableOpacity
             style={[styles.btnRegister, styles.btnPermissionBluetooth]}
             onPress={async () => {
@@ -235,11 +232,11 @@ export const HomeScreenComponent = ({
           style={styles.btnCall}
         /> */}
         <TouchableOpacity
-          style={[styles.btnRegister, {backgroundColor: 'yellow'}]}
+          style={[styles.btnRegister, { backgroundColor: 'yellow' }]}
           onPress={() => {
-            navigation.navigate('StartPage', {callState: callState});
+            navigation.navigate('StartPage', { callState: callState });
           }}>
-          <Text style={{textAlign: 'center'}}>Go to StartPage</Text>
+          <Text style={{ textAlign: 'center' }}>Go to StartPage</Text>
         </TouchableOpacity>
       </View>
     </PitelCallNotif>

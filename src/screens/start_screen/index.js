@@ -1,18 +1,17 @@
-import React, {useState, useContext} from 'react';
-import {View, Text, Button, TouchableOpacity, Platform} from 'react-native';
-import {PitelCallOut, PitelSDKContext} from 'react-native-pitel-voip';
-import {PERMISSIONS, request, RESULTS} from 'react-native-permissions';
+import React, { useState, useContext } from 'react';
+import { View, Text, Button, TouchableOpacity, Platform } from 'react-native';
+import { PitelCallOut, PitelSDKContext } from 'react-native-pitel-voip';
+import { PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import styles from './styles';
 
-// const phoneNumber = Platform.OS == 'android' ? '101' : '102';
-const phoneNumber = '102';
+const phoneNumber = Platform.OS == 'android' ? '103' : '102';
 
-export const StartScreen = ({navigation, route}) => {
+export const StartScreen = ({ navigation, route }) => {
   const [isCallOut, setIsCallOut] = useState(false);
 
-  const {callState} = route.params;
+  const { callState } = route.params;
 
-  const {pitelSDK} = useContext(PitelSDKContext);
+  const { pitelSDK } = useContext(PitelSDKContext);
 
   const handleCreated = async () => {
     // Request Bluetooth permission on iOS
@@ -42,7 +41,7 @@ export const StartScreen = ({navigation, route}) => {
   };
 
   return (
-    <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
       <Text>Start screen</Text>
       <Button
         onPress={() => navigation.navigate('Home')}
