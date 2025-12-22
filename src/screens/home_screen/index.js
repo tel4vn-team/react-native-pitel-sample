@@ -9,7 +9,7 @@ import {
 import {HomeScreenComponent} from './home_screen';
 
 //! ANDROID OR IOS
-const ext = Platform.OS == 'android' ? '102' : '101';
+const ext = '109';
 const sipPass = Platform.OS == 'android' ? 'Agent123!@@###' : 'Agent123!@@###';
 
 // Mutiple account login
@@ -52,8 +52,8 @@ export const HomeScreen = ({navigation}) => {
     wssServer: 'wss://psbc02.tel4vn.com:7444',
     sipPassword: sipPass,
     extension: ext,
-    // displayName: 'Quỳnh Hương',
-    displayName: 'Quynh Huong',
+    displayName: 'Hương Quỳnh',
+    // displayName: 'Quynh Huong',
     bundleId: 'com.pitel.pitelconnect',
     packageId: 'com.pitel.pitelconnect',
     teamId: 'XP2BMU4626',

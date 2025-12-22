@@ -31,12 +31,12 @@ const callkitSetup = {
 };
 
 //! ANDROID OR IOS
-const ext = Platform.OS == 'android' ? '102' : '101';
-const phone = Platform.OS == 'android' ? '101' : '102';
+// const ext = Platform.OS == 'android' ? '102' : '101';
+// const phone = Platform.OS == 'android' ? '101' : '102';
 
 // Mutiple account login
-// const ext = '101';
-// const phone = '102';
+const ext = '109';
+const phone = '103';
 
 export const HomeScreenComponent = ({
   navigation,
