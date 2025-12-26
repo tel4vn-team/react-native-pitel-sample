@@ -12,9 +12,15 @@ import { request, PERMISSIONS } from 'react-native-permissions';
 
 import styles from './styles';
 
+
+// Replace your params in here
+const ext = `${EXTENSION}`;
+const phone = `${CALL_OUT_PHONE_NUMBER}`;
+const iosAppName = `${IOS_APP_NAME}`;
+
 const callkitSetup = {
   ios: {
-    appName: 'rn_pitel_demo',
+    appName: iosAppName,
   },
   android: {
     alertTitle: 'Permissions required',
@@ -29,11 +35,6 @@ const callkitSetup = {
     },
   },
 };
-
-//! ANDROID OR IOS
-const ext = Platform.OS == 'android' ? '102' : '103';
-const phone = Platform.OS == 'android' ? '103' : '102';
-
 
 export const HomeScreenComponent = ({
   navigation,
@@ -52,7 +53,6 @@ export const HomeScreenComponent = ({
     callState,
     receivedPhoneNumber,
     receivedDisplayName,
-    registerState,
 
     setCallState,
     registerFunc,
@@ -113,17 +113,6 @@ export const HomeScreenComponent = ({
     }
   };
 
-  // Handle function
-  // const handleCreated = () => {
-  //   navigation.navigate('Call', {
-  //     pitelSDK: pitelSDK,
-  //     phoneNumber: phoneNumber,
-  //     displayName: 'Quynh Huong',
-  //     direction: 'Outgoing',
-  //     callState,
-  //   });
-  // };
-
   const handleReceived = () => {
     navigation.navigate('Call', {
       phoneNumber: receivedPhoneNumber,
@@ -152,7 +141,6 @@ export const HomeScreenComponent = ({
       sdkOptions={sdkOptions}
       registerFunc={registerFunc}
       setIsCallOut={setIsCallOut}
-      // onCreated={handleCreated}
       onReceived={handleReceived}
       onHangup={handleHangup}
       onIOSToken={iosToken => {
@@ -223,14 +211,6 @@ export const HomeScreenComponent = ({
           </TouchableOpacity>
         </View>
 
-        {/* <PitelCallOut
-          child={<Text>Call</Text>}
-          callToNumber={phoneNumber}
-          pitelSDK={pitelSDK}
-          isCallOut={isCallOut}
-          setIsCallOut={setIsCallOut}
-          style={styles.btnCall}
-        /> */}
         <TouchableOpacity
           style={[styles.btnRegister, { backgroundColor: 'yellow' }]}
           onPress={() => {

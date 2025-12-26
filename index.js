@@ -2,10 +2,10 @@
  * @format
  */
 
-import {AppRegistry} from 'react-native';
+import { AppRegistry } from 'react-native';
 import App from './App.jsx';
-import {name as appName} from './app.json';
-import {NotificationBackground} from 'react-native-pitel-voip';
+import { name as appName } from './app.json';
+import { NotificationBackground } from 'react-native-pitel-voip';
 
 const options = {
   ios: {
@@ -17,7 +17,7 @@ const options = {
     cancelButton: 'Cancel',
     okButton: 'ok',
     foregroundService: {
-      channelId: 'com.pitel.pitelconnect',
+      channelId: 'com.reactnativepiteldemo',
       channelName: 'Foreground service for my app',
       notificationTitle: 'My app is running on background',
       notificationIcon: 'Path to the resource icon of the notification',

@@ -8,9 +8,12 @@ import {
 } from 'react-native-pitel-voip';
 import { HomeScreenComponent } from './home_screen';
 
-//! ANDROID OR IOS
-const ext = Platform.OS == 'android' ? '102' : '103';
-const sipPass = Platform.OS == 'android' ? 'Agent123!@@###' : 'Agent123!@@###';
+// Replace your params in here
+const ext = `${EXTENSION}`;
+const sipPass = `${EXTENSION_SIP_PASSWORD}`;
+const appId = `${BUNDLE_ID}`;
+const domainUrl = `${DOMAIN}`;
+const displayName = `${EXTENSION_DISPLAY_NAME}`; // Display name of extension when incoming/outgoing call.
 
 export const HomeScreen = ({ navigation }) => {
   // useState & useRegister
@@ -20,13 +23,13 @@ export const HomeScreen = ({ navigation }) => {
   const _registerDeviceToken = async () => {
     const fcmToken = await getFcmToken();
     const deviceToken = Platform.OS == 'android' ? fcmToken : iosPushToken;
-    const res = await registerDeviceToken({
+    await registerDeviceToken({
       pn_token: deviceToken,
       pn_type: Platform.OS == 'android' ? 'android' : 'ios',
-      app_id: 'com.pitel.pitelconnect',
-      domain: 'ptc.tel4vn.com',
+      app_id: appId,
+      domain: domainUrl,
       extension: ext,
-      app_mode: 'dev',
+      app_mode: __DEV__ ? 'dev' : 'production',
       fcm_token: fcmToken,
     });
     console.log('===========deviceToken===========', deviceToken);
@@ -37,23 +40,23 @@ export const HomeScreen = ({ navigation }) => {
     const deviceToken = Platform.OS == 'android' ? fcmToken : iosPushToken;
     removeDeviceToken({
       pn_token: deviceToken,
-      domain: 'ptc.tel4vn.com',
+      domain: domainUrl,
       extension: ext,
     });
   };
 
   const sdkOptionsInit = {
-    sipDomain: 'ptc.tel4vn.com',
-    port: '50061',
-    wssServer: 'wss://psbc02.tel4vn.com:7444',
-    sipPassword: sipPass,
+    sipDomain: `${DOMAIN}`,
+    port: `${PORT}`,
     extension: ext,
-    displayName: 'Hương Quỳnh',
-    // displayName: 'Quynh Huong',
-    bundleId: 'com.pitel.pitelconnect',
-    packageId: 'com.pitel.pitelconnect',
-    teamId: 'XP2BMU4626',
+    displayName: displayName,
+    wssServer: `${WSS_URL}`,
+    sipPassword: sipPass,
+    bundleId: appId, // Bundle id for IOS
+    packageId: appId, // Package id for Android
+    teamId: `${TEAM_ID}`, // Team id of Apple developer account
   };
+
 
   return (
     <PitelSDK

@@ -1,10 +1,10 @@
-import React, {useState, useContext} from 'react';
-import {PitelCallKit, PitelSDKContext} from 'react-native-pitel-voip';
+import React, { useContext } from 'react';
+import { PitelCallKit, PitelSDKContext } from 'react-native-pitel-voip';
 
-export const CallScreen = ({route, navigation}) => {
-  const {pitelSDK} = useContext(PitelSDKContext);
+export const CallScreen = ({ route }) => {
+  const { pitelSDK } = useContext(PitelSDKContext);
 
-  const {phoneNumber, direction, callState, callID, displayName} = route.params;
+  const { phoneNumber, direction, callState, callID, displayName } = route.params;
 
   return (
     <PitelCallKit

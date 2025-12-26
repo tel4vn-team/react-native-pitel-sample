@@ -1,10 +1,11 @@
 import React, { useState, useContext } from 'react';
-import { View, Text, Button, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, Button, Platform } from 'react-native';
 import { PitelCallOut, PitelSDKContext } from 'react-native-pitel-voip';
 import { PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import styles from './styles';
 
-const phoneNumber = Platform.OS == 'android' ? '103' : '102';
+// Replace your params in here
+const phoneNumber = `${CALL_OUT_PHONE_NUMBER}`;
 
 export const StartScreen = ({ navigation, route }) => {
   const [isCallOut, setIsCallOut] = useState(false);
@@ -32,9 +33,9 @@ export const StartScreen = ({ navigation, route }) => {
     }
 
     navigation.navigate('Call', {
+      pitelSDK: pitelSDK,
       phoneNumber: phoneNumber,
-      displayName: 'Nguyệt Mai',
-      // displayName: 'Nguyet Mai',
+      displayName: `${EXTENSION_DISPLAY_NAME}`,
       direction: 'Outgoing',
       callState,
     });
