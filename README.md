@@ -22,53 +22,7 @@ yarn install
 
 # Usage
 
-- In file `src/screens/home_screen/index.js` please enter the information.
-
-```js
-const ext = `${EXTENSION}`;
-const sipPass = `${EXTENSION_SIP_PASSWORD}`;
-const appId = `${BUNDLE_ID}`;
-const domainUrl = `${DOMAIN}`;
-const displayName = `${EXTENSION_DISPLAY_NAME}`; // Display name of extension when incoming/outgoing call.
-
-...
-const sdkOptionsInit = {
-    sipDomain: `${DOMAIN}`,
-    port: `${PORT}`,            
-    extension: ext,
-    wssServer: `${WSS_URL}`,    // Only use WSS Mobile
-    sipPassword: sipPass,
-    bundleId: appId,            // Bundle id for IOS
-    packageId: appId,           // Package id for Android
-    teamId: `${TEAM_ID}`,       // Apple team id
-    displayName: displayName,   // Example: John, Kate
-  };
-```
-
-- In file `src/screens/home_screen/home_screen.js` please enter the information.
-
-```js
-const ext = `${EXTENSION}`;
-const phone = `${CALL_OUT_PHONE_NUMBER}`;
-const iosAppName = `${IOS_APP_NAME}`; // Example: "PitelConnect"
-```
-
-- In file `index.js` please enter the information.
-
-```js
-const options = {
-  ios: {
-    appName: `${APP_NAME}`,      // Example: "PitelConnect"
-  },
-  android: {
-    ...
-    foregroundService: {
-      channelId: `${PACKAGE_ID}`,
-      ...
-    },
-  },
-};
-```
+- In file `src/config.js` please enter your information.
 
 # Run source code
 

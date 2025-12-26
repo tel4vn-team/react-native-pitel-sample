@@ -11,30 +11,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { request, PERMISSIONS } from 'react-native-permissions';
 
 import styles from './styles';
-
-
-// Replace your params in here
-const ext = `${EXTENSION}`;
-const phone = `${CALL_OUT_PHONE_NUMBER}`;
-const iosAppName = `${IOS_APP_NAME}`;
-
-const callkitSetup = {
-  ios: {
-    appName: iosAppName,
-  },
-  android: {
-    alertTitle: 'Permissions required',
-    alertDescription: 'This application needs to access your phone accounts',
-    cancelButton: 'Cancel',
-    okButton: 'ok',
-    foregroundService: {
-      channelId: 'com.pitel.pitelconnect.dev',
-      channelName: 'Foreground service for my app',
-      notificationTitle: 'My app is running on background',
-      notificationIcon: 'Path to the resource icon of the notification',
-    },
-  },
-};
+import config from '../../config';
 
 export const HomeScreenComponent = ({
   navigation,
@@ -59,11 +36,8 @@ export const HomeScreenComponent = ({
   } = useRegister({
     sdkOptions: sdkOptions,
     setPitelSDK: setPitelSDK,
-    extension: ext,
+    extension: config.ext,
   });
-
-  // Input call out phone number
-  const phoneNumber = phone;
 
   useEffect(() => {
     // Check auto-linking
@@ -131,7 +105,7 @@ export const HomeScreenComponent = ({
 
   return (
     <PitelCallNotif
-      callkitSetup={callkitSetup}
+      callkitSetup={config.callkitSetup}
       pitelSDK={pitelSDK}
       setCallState={setCallState}
       callState={callState}

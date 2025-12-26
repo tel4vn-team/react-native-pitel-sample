@@ -7,13 +7,7 @@ import {
   removeDeviceToken,
 } from 'react-native-pitel-voip';
 import { HomeScreenComponent } from './home_screen';
-
-// Replace your params in here
-const ext = `${EXTENSION}`;
-const sipPass = `${EXTENSION_SIP_PASSWORD}`;
-const appId = `${BUNDLE_ID}`;
-const domainUrl = `${DOMAIN}`;
-const displayName = `${EXTENSION_DISPLAY_NAME}`; // Display name of extension when incoming/outgoing call.
+import config from '../../config';
 
 export const HomeScreen = ({ navigation }) => {
   // useState & useRegister
@@ -26,13 +20,12 @@ export const HomeScreen = ({ navigation }) => {
     await registerDeviceToken({
       pn_token: deviceToken,
       pn_type: Platform.OS == 'android' ? 'android' : 'ios',
-      app_id: appId,
-      domain: domainUrl,
-      extension: ext,
+      app_id: config.appId,
+      domain: config.domainUrl,
+      extension: config.ext,
       app_mode: __DEV__ ? 'dev' : 'production',
       fcm_token: fcmToken,
     });
-    console.log('===========deviceToken===========', deviceToken);
   };
 
   const _removeDeviceToken = async () => {
@@ -40,27 +33,15 @@ export const HomeScreen = ({ navigation }) => {
     const deviceToken = Platform.OS == 'android' ? fcmToken : iosPushToken;
     removeDeviceToken({
       pn_token: deviceToken,
-      domain: domainUrl,
-      extension: ext,
+      domain: config.domainUrl,
+      extension: config.ext,
     });
-  };
-
-  const sdkOptionsInit = {
-    sipDomain: `${DOMAIN}`,
-    port: `${PORT}`,
-    extension: ext,
-    displayName: displayName,
-    wssServer: `${WSS_URL}`,
-    sipPassword: sipPass,
-    bundleId: appId, // Bundle id for IOS
-    packageId: appId, // Package id for Android
-    teamId: `${TEAM_ID}`, // Team id of Apple developer account
   };
 
 
   return (
     <PitelSDK
-      sdkOptionsInit={sdkOptionsInit}
+      sdkOptionsInit={config.sdkOptionsInit}
       iosPushToken={iosPushToken}
       setSdkOptions={setSdkOptions}>
       <HomeScreenComponent

@@ -79,7 +79,7 @@ android {
 
     namespace "com.reactnativepiteldemo"
     defaultConfig {
-        applicationId "com.pitel.pitelconnect"
+        applicationId "com.reactnativepiteldemo"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
